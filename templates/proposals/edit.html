@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Edit Proposal{% endblock %}
+{% block content %}
+<h2 class="mb-4">Edit Proposal</h2>
+<form method="POST" class="card p-4 shadow-sm bg-white">
+  <div class="mb-3">
+    <label class="form-label">Client Name</label>
+    <input type="text" name="client_name" class="form-control" value="{{ proposal.client_name }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Project Title</label>
+    <input type="text" name="project_title" class="form-control" value="{{ proposal.project_title }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Content</label>
+    <textarea name="content" class="form-control" rows="12">{{ proposal.content }}</textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-select">
+      <option value="draft" {% if proposal.status == 'draft' %}selected{% endif %}>Draft</option>
+      <option value="sent" {% if proposal.status == 'sent' %}selected{% endif %}>Sent</option>
+      <option value="accepted" {% if proposal.status == 'accepted' %}selected{% endif %}>Accepted</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary">Save Changes</button>
+  <a href="{{ url_for('proposals_view', proposal_id=proposal.id) }}" class="btn btn-outline-secondary">Cancel</a>
+</form>
+{% endblock %}

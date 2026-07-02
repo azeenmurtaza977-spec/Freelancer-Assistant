@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ gig.service_category }} Gig{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-4 fade-in">
+  <div>
+    <h2 class="fw-bold mb-1">{{ gig.service_category }}</h2>
+    <p class="text-muted mb-0">
+      <span class="badge bg-primary-soft text-primary me-2">{{ gig.experience_level }}</span>
+      <span class="badge bg-success-soft text-success me-2"><i class="bi bi-clock me-1"></i>{{ gig.delivery_time }}</span>
+      <span class="badge bg-warning-soft text-warning"><i class="bi bi-arrow-repeat me-1"></i>{{ gig.revisions }}</span>
+    </p>
+  </div>
+  <a href="{{ url_for('gigs_list') }}" class="btn btn-outline-secondary">← Back</a>
+</div>
+
+<div class="row g-4">
+  <!-- Main description -->
+  <div class="col-lg-8">
+    <div class="card shadow-sm p-4 mb-4 fade-in">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-file-text text-primary me-2"></i>Gig Description</h5>
+        <button class="btn btn-sm btn-outline-secondary" onclick="copyText('gigDesc')">
+          <i class="bi bi-clipboard me-1"></i>Copy
+        </button>
+      </div>
+      <p id="gigDesc" class="text-dark lh-lg mb-0">{{ gig.description or "No description generated." }}</p>
+    </div>
+
+    <div class="card shadow-sm p-4 mb-4 fade-in">
+      <h5 class="fw-bold mb-3"><i class="bi bi-chat-square-text text-success me-2"></i>FAQ Suggestions</h5>
+      {% if gig.faq_suggestions %}
+        {% for line in gig.faq_suggestions.split('\n') %}
+          {% if line.strip().startswith('Q:') %}
+            <p class="fw-semibold mb-1 mt-3">{{ line }}</p>
+          {% elif line.strip().startswith('A:') %}
+            <p class="text-muted ms-3 mb-0">{{ line }}</p>
+          {% elif line.strip() %}
+            <p class="mb-0">{{ line }}</p>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <p class="text-muted">No FAQ suggestions generated.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm p-4 mb-4 fade-in">
+      <h6 class="fw-bold mb-3"><i class="bi bi-search text-warning me-2"></i>SEO Keywords</h6>
+      {% if gig.seo_keywords %}
+        {% for kw in gig.seo_keywords.split(',') %}
+          <span class="badge bg-light text-secondary border me-1 mb-2 py-2 px-3">{{ kw.strip() }}</span>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted small">No keywords generated.</p>
+      {% endif %}
+    </div>
+
+    <div class="card shadow-sm p-4 mb-4 fade-in">
+      <h6 class="fw-bold mb-3"><i class="bi bi-info-circle text-info me-2"></i>Gig Details</h6>
+      <ul class="list-unstyled mb-0 small">
+        <li class="mb-2"><span class="text-muted">Skills:</span> <span class="fw-semibold">{{ gig.skills }}</span></li>
+        <li class="mb-2"><span class="text-muted">Features:</span> <span class="fw-semibold">{{ gig.features }}</span></li>
+        <li><span class="text-muted">Created:</span> <span class="fw-semibold">{{ gig.created_at.strftime('%b %d, %Y') }}</span></li>
+      </ul>
+    </div>
+
+    <form action="{{ url_for('gigs_delete', gig_id=gig.id) }}" method="POST" onsubmit="return confirm('Delete this gig?')">
+      <button class="btn btn-outline-danger w-100"><i class="bi bi-trash me-2"></i>Delete Gig</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function copyText(id) {
+  const el = document.getElementById(id);
+  navigator.clipboard.writeText(el.innerText).then(() => {
+    el.style.background = "#d4edda"; setTimeout(() => el.style.background = "", 500);
+  });
+}
+</script>
+{% endblock %}

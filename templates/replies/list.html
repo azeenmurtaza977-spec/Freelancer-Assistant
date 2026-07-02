@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Client Replies{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="mb-1">Client Replies</h2>
+    <p class="text-muted mb-0">All your AI-generated client replies</p>
+  </div>
+  <a href="{{ url_for('replies_generate') }}" class="btn btn-primary"><i class="bi bi-stars"></i> New Reply</a>
+</div>
+
+{% if replies %}
+<div class="row g-3">
+  {% for r in replies %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge-soft mb-2 d-inline-block">{{ r.tone }}</span>
+        <p class="mb-2">{{ r.client_message[:120] }}{% if r.client_message|length > 120 %}...{% endif %}</p>
+        <div class="d-flex justify-content-between align-items-center">
+          <small class="text-muted">{{ r.created_at.strftime('%b %d, %Y') }}</small>
+          <a href="{{ url_for('replies_view', reply_id=r.id) }}" class="btn btn-outline-primary btn-sm">View &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <p class="text-muted mb-0">No client replies yet.</p>
+</div>
+{% endif %}
+{% endblock %}

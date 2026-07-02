@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Client Reply{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="mb-0">Client Reply</h2>
+  <a href="{{ url_for('replies_list') }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0"><i class="bi bi-chat-left-text-fill"></i> Generated Reply</h5>
+          <div>
+            <button type="button" class="btn btn-outline-primary btn-sm" id="copyReplyBtn">
+              <i class="bi bi-clipboard"></i> Copy
+            </button>
+            <a href="{{ url_for('replies_export_pdf', reply_id=reply.id) }}" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-download"></i> Save as PDF
+            </a>
+            <form method="POST" action="{{ url_for('replies_regenerate', reply_id=reply.id) }}" class="d-inline">
+              <button type="submit" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-arrow-clockwise"></i> Regenerate
+              </button>
+            </form>
+          </div>
+        </div>
+        <p id="replyContent" style="white-space: pre-wrap;">{{ reply.reply_content }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h6><i class="bi bi-info-circle"></i> Details</h6>
+        <p class="mb-1"><strong>Tone:</strong> {{ reply.tone }}</p>
+        <p class="mb-1"><strong>Original Message:</strong></p>
+        <p class="text-muted small">{{ reply.client_message }}</p>
+        <p class="mb-0"><strong>Created:</strong> {{ reply.created_at.strftime('%b %d, %Y') }}</p>
+      </div>
+    </div>
+    <form method="POST" action="{{ url_for('replies_delete', reply_id=reply.id) }}" onsubmit="return confirm('Delete this reply?');">
+      <button type="submit" class="btn btn-outline-danger w-100"><i class="bi bi-trash"></i> Delete Reply</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.getElementById('copyReplyBtn').addEventListener('click', function() {
+    const text = document.getElementById('replyContent').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyReplyBtn');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<i class="bi bi-check2"></i> Copied!';
+      setTimeout(() => { btn.innerHTML = original; }, 1500);
+    });
+  });
+</script>
+{% endblock %}

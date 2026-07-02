@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Generate Client Reply{% endblock %}
+{% block content %}
+<h2 class="mb-4">Generate Client Reply</h2>
+<div class="card">
+  <div class="card-body p-4">
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Client's Message</label>
+        <textarea name="client_message" class="form-control" rows="5" placeholder="Paste the client's message here..." required></textarea>
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Reply Tone</label>
+        <select name="tone" class="form-select">
+          <option value="Professional">Professional</option>
+          <option value="Friendly">Friendly</option>
+          <option value="Firm">Firm</option>
+          <option value="Apologetic">Apologetic</option>
+          <option value="Enthusiastic">Enthusiastic</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary"><i class="bi bi-stars"></i> Generate with AI</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

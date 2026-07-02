@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Pricing Result{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-4 fade-in">
+  <div>
+    <h2 class="fw-bold mb-1">Pricing Result</h2>
+    <p class="text-muted mb-0">{{ record.created_at.strftime('%B %d, %Y at %I:%M %p') }}</p>
+  </div>
+  <div>
+    <a href="{{ url_for('pricing_calculate') }}" class="btn btn-primary me-2">New Calculation</a>
+    <a href="{{ url_for('pricing_list') }}" class="btn btn-outline-secondary">← History</a>
+  </div>
+</div>
+
+<!-- Price cards -->
+<div class="row g-4 mb-4">
+  <div class="col-md-4 fade-in">
+    <div class="card shadow-sm p-4 text-center border-0 bg-light">
+      <div class="text-muted small mb-1">Your Calculated Price</div>
+      <div class="display-6 fw-bold text-dark">${{ "%.2f"|format(record.final_price) }}</div>
+    </div>
+  </div>
+  <div class="col-md-4 fade-in" style="animation-delay:.1s">
+    <div class="card shadow-sm p-4 text-center border-0" style="background: linear-gradient(135deg,#667eea,#764ba2);">
+      <div class="text-white-50 small mb-1">AI Suggested Price</div>
+      <div class="display-6 fw-bold text-white">${{ "%.2f"|format(record.suggested_price or record.final_price) }}</div>
+    </div>
+  </div>
+  <div class="col-md-4 fade-in" style="animation-delay:.2s">
+    <div class="card shadow-sm p-4 text-center border-0 bg-success-soft">
+      <div class="text-muted small mb-1">Recommended Delivery</div>
+      <div class="h4 fw-bold text-success mt-2">{{ record.ai_delivery_time or "N/A" }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Breakdown -->
+  <div class="col-lg-5 fade-in">
+    <div class="card shadow-sm p-4 h-100">
+      <h5 class="fw-bold mb-4"><i class="bi bi-calculator text-primary me-2"></i>Price Breakdown</h5>
+      <ul class="list-unstyled">
+        <li class="d-flex justify-content-between py-2 border-bottom">
+          <span class="text-muted">Hourly Rate</span>
+          <span class="fw-semibold">${{ "%.2f"|format(record.hourly_rate) }}/hr</span>
+        </li>
+        <li class="d-flex justify-content-between py-2 border-bottom">
+          <span class="text-muted">Estimated Hours</span>
+          <span class="fw-semibold">{{ record.estimated_hours }} hrs</span>
+        </li>
+        <li class="d-flex justify-content-between py-2 border-bottom">
+          <span class="text-muted">Complexity</span>
+          <span class="fw-semibold">{{ record.project_complexity }}</span>
+        </li>
+        <li class="d-flex justify-content-between py-2 border-bottom">
+          <span class="text-muted">Urgency</span>
+          <span class="fw-semibold">{{ record.urgency }}</span>
+        </li>
+        <li class="d-flex justify-content-between py-2 border-bottom">
+          <span class="text-muted">Base Price</span>
+          <span class="fw-semibold">${{ "%.2f"|format(record.base_price) }}</span>
+        </li>
+        <li class="d-flex justify-content-between py-2 border-bottom">
+          <span class="text-muted">Additional Charges</span>
+          <span class="fw-semibold">${{ "%.2f"|format(record.additional_charges) }}</span>
+        </li>
+        <li class="d-flex justify-content-between py-2 border-bottom">
+          <span class="text-muted">Tax ({{ record.tax }}%)</span>
+          <span class="fw-semibold">${{ "%.2f"|format(record.base_price * record.tax / 100) }}</span>
+        </li>
+        <li class="d-flex justify-content-between py-2">
+          <span class="fw-bold">Final Price</span>
+          <span class="fw-bold text-success fs-5">${{ "%.2f"|format(record.final_price) }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- AI Suggestions -->
+  <div class="col-lg-7 fade-in" style="animation-delay:.15s">
+    {% if record.market_analysis %}
+    <div class="card shadow-sm p-4 mb-4">
+      <h5 class="fw-bold mb-3"><i class="bi bi-graph-up text-success me-2"></i>Market Analysis</h5>
+      <p class="text-dark lh-lg mb-0">{{ record.market_analysis }}</p>
+    </div>
+    {% endif %}
+
+    {% if record.improvement_tips %}
+    <div class="card shadow-sm p-4 mb-4">
+      <h5 class="fw-bold mb-3"><i class="bi bi-lightbulb text-warning me-2"></i>Service Improvement Tips</h5>
+      {% for tip in record.improvement_tips.split('\n') %}
+        {% if tip.strip() %}
+          <p class="mb-2">{{ tip }}</p>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form action="{{ url_for('pricing_delete', record_id=record.id) }}" method="POST" onsubmit="return confirm('Delete this record?')">
+      <button class="btn btn-outline-danger"><i class="bi bi-trash me-2"></i>Delete Record</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

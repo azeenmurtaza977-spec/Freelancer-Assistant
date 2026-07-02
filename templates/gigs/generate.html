@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Generate Gig Description{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="text-center mb-5 fade-in">
+      <div class="icon-circle bg-primary-soft mx-auto mb-3" style="width:64px;height:64px;">
+        <i class="bi bi-stars text-primary fs-3"></i>
+      </div>
+      <h2 class="fw-bold">Gig Description Generator</h2>
+      <p class="text-muted">Fill in your details and let AI write a compelling gig listing with SEO keywords and FAQs.</p>
+    </div>
+
+    <form method="POST" class="card shadow p-4 p-md-5 fade-in">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Service Category</label>
+          <select name="service_category" class="form-select form-select-lg" required>
+            <option value="">Select category...</option>
+            <option>Web Development</option>
+            <option>Mobile App Development</option>
+            <option>UI/UX Design</option>
+            <option>Graphic Design</option>
+            <option>Content Writing</option>
+            <option>Digital Marketing</option>
+            <option>SEO</option>
+            <option>Video Editing</option>
+            <option>Data Science / AI</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Experience Level</label>
+          <select name="experience_level" class="form-select form-select-lg" required>
+            <option>Entry Level</option>
+            <option selected>Intermediate</option>
+            <option>Expert</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">Skills <span class="text-muted fw-normal">(comma separated)</span></label>
+          <input type="text" name="skills" class="form-control form-control-lg" placeholder="e.g. React, Node.js, MongoDB, REST APIs" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Delivery Time</label>
+          <select name="delivery_time" class="form-select form-select-lg" required>
+            <option>1 Day</option>
+            <option>3 Days</option>
+            <option selected>7 Days</option>
+            <option>14 Days</option>
+            <option>30 Days</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Number of Revisions</label>
+          <select name="revisions" class="form-select form-select-lg">
+            <option>1 Revision</option>
+            <option selected>3 Revisions</option>
+            <option>5 Revisions</option>
+            <option>Unlimited Revisions</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">Key Features / What's Included</label>
+          <textarea name="features" class="form-control" rows="4" placeholder="e.g. Responsive design, Source code included, SEO optimization, Monthly maintenance..." required></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg w-100 mt-4 pulse-btn">
+        <i class="bi bi-stars me-2"></i>Generate with AI
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

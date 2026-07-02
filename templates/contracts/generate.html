@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Generate Contract{% endblock %}
+{% block content %}
+<h2 class="mb-4">Generate Contract</h2>
+<div class="card">
+  <div class="card-body p-4">
+    <form method="POST">
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Client Name</label>
+          <input type="text" name="client_name" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Freelancer Name</label>
+          <input type="text" name="freelancer_name" class="form-control" value="{{ current_user.name }}" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Project Scope</label>
+        <textarea name="project_scope" class="form-control" rows="3" placeholder="Describe the work to be performed..." required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Timeline</label>
+        <input type="text" name="timeline" class="form-control" placeholder="e.g. 6 weeks, starting Aug 1" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Payment Terms</label>
+        <textarea name="payment_terms" class="form-control" rows="2" placeholder="e.g. 50% upfront, 50% on delivery" required></textarea>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Terms &amp; Conditions</label>
+        <textarea name="terms_conditions" class="form-control" rows="3" placeholder="Any additional terms, revisions policy, confidentiality, etc."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary"><i class="bi bi-stars"></i> Generate with AI</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

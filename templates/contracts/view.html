@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Contract{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="mb-0">Contract &mdash; {{ contract.client_name }}</h2>
+  <div>
+    <a href="{{ url_for('contracts_export_pdf', contract_id=contract.id) }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-download"></i> Export PDF</a>
+    <a href="{{ url_for('contracts_list') }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-left"></i> Back</a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body p-4">
+        <h5 class="mb-3"><i class="bi bi-file-earmark-lock-fill"></i> Generated Contract</h5>
+        <p style="white-space: pre-wrap;">{{ contract.content }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h6><i class="bi bi-info-circle"></i> Details</h6>
+        <p class="mb-1"><strong>Client:</strong> {{ contract.client_name }}</p>
+        <p class="mb-1"><strong>Freelancer:</strong> {{ contract.freelancer_name }}</p>
+        <p class="mb-1"><strong>Timeline:</strong> {{ contract.timeline }}</p>
+        <p class="mb-1"><strong>Payment Terms:</strong> {{ contract.payment_terms }}</p>
+        <p class="mb-0"><strong>Created:</strong> {{ contract.created_at.strftime('%b %d, %Y') }}</p>
+      </div>
+    </div>
+    <form method="POST" action="{{ url_for('contracts_delete', contract_id=contract.id) }}" onsubmit="return confirm('Delete this contract?');">
+      <button type="submit" class="btn btn-outline-danger w-100"><i class="bi bi-trash"></i> Delete Contract</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

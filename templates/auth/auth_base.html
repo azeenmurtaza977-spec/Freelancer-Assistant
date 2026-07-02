@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-illustration-panel">
+    <div class="auth-brand">
+      <i class="bi bi-stars"></i> AI Freelancer Assistant
+    </div>
+    <img src="{{ url_for('static', filename='images/login-illustration.png') }}" alt="Freelancer working" class="auth-illustration">
+    <p class="auth-tagline">AI-powered proposals, cover letters &amp; pricing — built for freelancers.</p>
+  </div>
+
+  <div class="auth-form-panel">
+    <div class="auth-form-box">
+      {% block auth_content %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

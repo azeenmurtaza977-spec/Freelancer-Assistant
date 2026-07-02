@@ -1,0 +1,27 @@
+<svg width="180" height="150" viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="90" cy="132" rx="70" ry="8" fill="#3a1015" opacity="0.3"/>
+
+  <g transform="rotate(-6 60 75)">
+    <rect x="35" y="35" width="60" height="80" rx="3" fill="#1a1a1a" stroke="#f2b705" stroke-width="1.5"/>
+    <line x1="45" y1="50" x2="85" y2="50" stroke="#f2b705" stroke-width="1.2" opacity="0.6"/>
+    <line x1="45" y1="60" x2="85" y2="60" stroke="#f2b705" stroke-width="1.2" opacity="0.5"/>
+    <line x1="45" y1="70" x2="70" y2="70" stroke="#f2b705" stroke-width="1.2" opacity="0.5"/>
+  </g>
+
+  <g transform="rotate(4 100 80)">
+    <rect x="70" y="45" width="60" height="80" rx="3" fill="none" stroke="#f2b705" stroke-width="2"/>
+    <line x1="80" y1="60" x2="120" y2="60" stroke="#f2b705" stroke-width="1.2" opacity="0.7"/>
+    <line x1="80" y1="70" x2="120" y2="70" stroke="#f2b705" stroke-width="1.2" opacity="0.6"/>
+    <line x1="80" y1="80" x2="105" y2="80" stroke="#f2b705" stroke-width="1.2" opacity="0.6"/>
+    <line x1="80" y1="98" x2="115" y2="98" stroke="#f2b705" stroke-width="1.2" opacity="0.4"/>
+    <line x1="80" y1="108" x2="100" y2="108" stroke="#f2b705" stroke-width="1.2" opacity="0.4"/>
+  </g>
+
+  <g transform="translate(128,40)">
+    <path d="M0 14 L4 4 L14 0 L10 10 Z" fill="#f2b705" opacity="0.85"/>
+    <line x1="4" y1="4" x2="14" y2="14" stroke="#f2b705" stroke-width="1.2"/>
+  </g>
+
+  <circle cx="30" cy="45" r="3" fill="#f2b705" opacity="0.5"/>
+  <circle cx="150" cy="90" r="2.5" fill="#f2b705" opacity="0.5"/>
+</svg>

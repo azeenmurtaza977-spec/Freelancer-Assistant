@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Invoice{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="mb-0">Invoice #{{ invoice.invoice_number }}</h2>
+  <div>
+    <a href="{{ url_for('invoices_export_pdf', invoice_id=invoice.id) }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-download"></i> Download PDF</a>
+    <a href="{{ url_for('invoices_list') }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-left"></i> Back</a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body p-4">
+        <h5 class="mb-3"><i class="bi bi-receipt"></i> Invoice Details</h5>
+        <p class="mb-1"><strong>Client:</strong> {{ invoice.client_name }}</p>
+        <p class="mb-1"><strong>Project Details:</strong></p>
+        <p class="text-muted">{{ invoice.project_details }}</p>
+        <p class="mb-1"><strong>Services:</strong></p>
+        <p class="text-muted" style="white-space: pre-wrap;">{{ invoice.services }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h6><i class="bi bi-cash-coin"></i> Amount</h6>
+        <p class="mb-1">Subtotal: ${{ "%.2f"|format(invoice.amount) }}</p>
+        <p class="mb-1">Tax: {{ invoice.tax }}%</p>
+        <h4 class="mt-2">${{ "%.2f"|format(invoice.total_amount) }}</h4>
+        <p class="text-muted small mb-0">Due: {{ invoice.due_date }}</p>
+      </div>
+    </div>
+    <form method="POST" action="{{ url_for('invoices_delete', invoice_id=invoice.id) }}" onsubmit="return confirm('Delete this invoice?');">
+      <button type="submit" class="btn btn-outline-danger w-100"><i class="bi bi-trash"></i> Delete Invoice</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Create Invoice{% endblock %}
+{% block content %}
+<h2 class="mb-4">Create Invoice</h2>
+<div class="card">
+  <div class="card-body p-4">
+    <form method="POST">
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Invoice Number</label>
+          <input type="text" name="invoice_number" class="form-control" placeholder="INV-001" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Client Name</label>
+          <input type="text" name="client_name" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Project Details</label>
+        <textarea name="project_details" class="form-control" rows="3"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Services</label>
+        <textarea name="services" class="form-control" rows="3" placeholder="List of services rendered..."></textarea>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <label class="form-label">Amount ($)</label>
+          <input type="number" step="0.01" name="amount" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Tax (%)</label>
+          <input type="number" step="0.01" name="tax" class="form-control" value="0">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Due Date</label>
+          <input type="text" name="due_date" class="form-control" placeholder="e.g. Aug 15, 2026" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary"><i class="bi bi-file-earmark-plus"></i> Generate Invoice</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
